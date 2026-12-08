@@ -1,0 +1,45 @@
+name: One-off publish Gulf Job CV Pack
+on:
+  push:
+    paths:
+      - 'captionmint-gulf-cv-publish-2026-12-09.zip'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and publish files
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/publish-bundle
+          mkdir -p /tmp/publish-bundle
+          unzip -q captionmint-gulf-cv-publish-2026-12-09.zip -d /tmp/publish-bundle
+          src=/tmp/publish-bundle
+          if [ ! -f "$src/index.html" ]; then
+            found=$(find /tmp/publish-bundle -mindepth 2 -maxdepth 3 -path '*/gulf-job-cv-pack/index.html' -print -quit)
+            if [ -n "$found" ]; then src=$(dirname "$(dirname "$found")"); fi
+          fi
+          echo "Source: $src"
+          find /tmp/publish-bundle -type f | sort
+          test -f "$src/index.html"
+          test -f "$src/sitemap.xml"
+          test -f "$src/assets/gulf-job-cv-pack.jpg"
+          test -f "$src/gulf-job-cv-pack/index.html"
+          mkdir -p assets gulf-job-cv-pack
+          cp "$src/index.html" index.html
+          cp "$src/sitemap.xml" sitemap.xml
+          cp "$src/assets/gulf-job-cv-pack.jpg" assets/gulf-job-cv-pack.jpg
+          cp "$src/gulf-job-cv-pack/index.html" gulf-job-cv-pack/index.html
+          rm -f captionmint-gulf-cv-publish-2026-12-09.zip
+          rm -f .github/workflows/publish-gulf-cv.yml
+      - name: Commit published files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- index.html sitemap.xml assets/gulf-job-cv-pack.jpg gulf-job-cv-pack/index.html captionmint-gulf-cv-publish-2026-12-09.zip .github/workflows/publish-gulf-cv.yml
+          git status --short
+          git commit -m "Add Gulf Job CV Pack"
+          git push
