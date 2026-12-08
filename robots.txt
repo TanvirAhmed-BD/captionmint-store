@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tanvirahmed-bd.github.io/captionmint-store/sitemap.xml
