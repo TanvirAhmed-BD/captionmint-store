@@ -1,0 +1,56 @@
+name: publish-books-temp
+on:
+  push:
+    paths: ["books-site-all-live.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish expanded bookstore into books
+        run: |
+          python3 - <<'PY'
+          import shutil, subprocess, zipfile, pathlib
+          root = pathlib.Path.cwd()
+          z = root / 'books-site-all-live.zip'
+          assert z.exists(), 'zip missing'
+          extract = pathlib.Path('/tmp/extract')
+          if extract.exists():
+              shutil.rmtree(extract)
+          extract.mkdir(parents=True)
+          with zipfile.ZipFile(z) as a:
+              print('\n'.join(a.namelist()[:120]))
+              a.extractall(extract)
+          src = None
+          for c in [extract / 'books', extract]:
+              if (c / 'index.html').exists():
+                  src = c
+                  break
+          if src is None:
+              indexes = sorted(extract.rglob('index.html'), key=lambda p: len(p.parts))
+              assert indexes, 'no index.html in zip'
+              src = indexes[0].parent
+          print('Source:', src)
+          books = root / 'books'
+          if books.exists():
+              shutil.rmtree(books)
+          shutil.copytree(src, books)
+          mac = books / '__MACOSX'
+          if mac.exists():
+              shutil.rmtree(mac)
+          for p in books.rglob('.DS_Store'):
+              p.unlink()
+          z.unlink()
+          wf = root / '.github/workflows/publish-books-temp.yml'
+          if wf.exists():
+              wf.unlink()
+          subprocess.run(['git','config','user.name','github-actions[bot]'], check=True)
+          subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'], check=True)
+          subprocess.run(['git','add','-A'], check=True)
+          subprocess.run(['git','status','--short'], check=True)
+          subprocess.run(['git','commit','-m','Publish expanded bookstore under books/'], check=True)
+          subprocess.run(['git','push'], check=True)
+          PY
