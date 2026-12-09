@@ -178,4 +178,56 @@ const topBtn=document.getElementById('top-btn');if(topBtn){addEventListener('scr
 renderHistory();renderMost();renderWish();
 const newsletterForm=document.getElementById('reader-newsletter-form');
 if(newsletterForm){const newsletterAction=newsletterForm.getAttribute('action')||'';const newsletterReady=/^https?:\/\//i.test(newsletterAction)&&newsletterAction!=='READER_'+'NEWSLETTER_URL';if(newsletterReady){document.getElementById('reader-email').disabled=false;document.getElementById('reader-newsletter-button').disabled=false;document.getElementById('reader-newsletter-note').textContent='One thoughtful email when there is something new to share. Unsubscribe anytime.'}else{newsletterForm.addEventListener('submit',event=>event.preventDefault())}}
-</script></body></html>
+</script>
+<script>
+/* Share / Recommend: heading only — recipient lands on the series page and buys there. */
+(function(){
+var style=document.createElement('style');
+style.textContent='.share-rec-btn{background:#fff;border:1px solid #d9c29a;border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer;color:#8a4b12;font:inherit;font-size:.92rem}.share-rec-btn:hover{background:#f7ead2}.share-rec-status{font-size:.85rem;color:#6b5844;font-weight:700}';
+document.head.appendChild(style);
+function payload(b){
+  var url='https://tanvirahmed-bd.github.io/captionmint-store/books/series/'+b.seriesSlug+'.html';
+  var price=(b.price&&b.price!=='FREE')?' — '+b.price:'';
+  return {title:b.title,text:'I recommend "'+b.title+'" by Tanvir Ahmed'+price+'.',url:url};
+}
+function copied(btn,status){
+  var old=btn.textContent;btn.textContent='✓ Copied';if(status)status.textContent='Copied';
+  setTimeout(function(){btn.textContent=old;if(status)status.textContent='';},2000);
+}
+function fallbackCopy(text,btn,status){
+  function done(){copied(btn,status);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){legacy();});
+  }else legacy();
+  function legacy(){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');done();}catch(e){if(status)status.textContent=text;}
+    document.body.removeChild(ta);
+  }
+}
+document.querySelectorAll('article.card').forEach(function(card){
+  if(card.querySelector('.share-rec-btn'))return;
+  var id=card.id.replace(/^free-/,'');
+  var b=(typeof byId==='function')?byId(id):null;
+  if(!b)return;
+  var buy=card.querySelector('.buy')||card.querySelector('.card-body')||card;
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='share-rec-btn';btn.textContent='↗ Share / Recommend';
+  btn.setAttribute('aria-label','Share or recommend '+b.title);
+  var status=document.createElement('span');
+  status.className='share-rec-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  btn.addEventListener('click',function(){
+    var p=payload(b);
+    if(navigator.share){
+      navigator.share(p).catch(function(err){
+        if(err&&err.name==='AbortError')return;
+        fallbackCopy(p.text+' '+p.url,btn,status);
+      });
+    }else fallbackCopy(p.text+' '+p.url,btn,status);
+  });
+  buy.appendChild(btn);buy.appendChild(status);
+});
+})();
+</script>
+</body></html>
