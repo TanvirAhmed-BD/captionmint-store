@@ -1,0 +1,27 @@
+name: Unzip movies site
+on:
+  push:
+    paths:
+      - '.github/workflows/unzip-movies.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip movies site
+        run: |
+          rm -rf _unzipped_movies
+          unzip -o movies-site.zip -d _unzipped_movies
+          mkdir -p movies
+          if [ -d _unzipped_movies/movies ]; then cp -a _unzipped_movies/movies/. movies/; else cp -a _unzipped_movies/. movies/; fi
+          rm -rf _unzipped_movies
+          ls -R movies
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add movies
+          git commit -m "Publish movies site" || echo "No changes to commit"
+          git pull --rebase origin main
+          git push
