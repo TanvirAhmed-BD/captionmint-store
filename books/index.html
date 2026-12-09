@@ -13,9 +13,20 @@ header{position:sticky;top:0;z-index:5;background:rgba(255,250,242,.96);backdrop
 .grid{max-width:1180px;margin:auto;padding:22px 20px 50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}.card{background:#fff;border:1px solid #ead9bd;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(90,55,10,.08);display:flex;flex-direction:column}.card img{width:100%;aspect-ratio:5/8;object-fit:cover}.card-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}.genre{align-self:flex-start;background:#f3e2c2;border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}h3{font-family:Georgia,serif;font-size:1.45rem;margin:0}.series{color:#8a6a45;font-weight:600;margin:0}.hook{font-style:italic;color:#54402c}details p{color:#54402c;line-height:1.55}.buy{margin-top:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.buy strong{font-size:1.35rem}.btn{margin-left:auto;background:#8a4b12;color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:800}.sample{font-weight:700}
 .bundle{max-width:1180px;margin:0 auto 50px;padding:0 20px}.bundle-inner{background:#2b2118;color:#fff8ec;border-radius:24px;padding:34px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}.bundle h2{font-family:Georgia,serif;font-size:2rem;margin:0}.bundle .btn{background:#e9a13b;color:#2b2118;margin:0}
 .how,footer{max-width:900px;margin:auto;padding:10px 20px 44px;line-height:1.65}footer{text-align:center;color:#6b5844;border-top:1px solid #ead9bd}
-@media(max-width:640px){nav a{margin-left:10px}.hero{padding-top:36px}.buy .btn{width:100%;text-align:center;margin-left:0}}
+.cart-btn{margin-left:16px;background:#8a4b12;color:#fff;border:0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer}.cart-count{background:#fff;color:#8a4b12;border-radius:999px;padding:1px 7px;margin-left:4px}
+.add-cart{background:#fff;color:#8a4b12;border:2px solid #8a4b12;padding:10px 14px;border-radius:12px;font-weight:800;cursor:pointer}.add-cart.added{background:#f3e2c2}
+.bundle-actions{display:flex;gap:10px;flex-wrap:wrap}.bundle .add-cart{background:transparent;color:#fff8ec;border-color:#e9a13b}
+.cart-overlay{position:fixed;inset:0;background:rgba(43,33,24,.55);z-index:20;opacity:0;pointer-events:none;transition:.2s}.cart-overlay.open{opacity:1;pointer-events:auto}
+.cart-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:#fffaf2;z-index:21;transform:translateX(105%);transition:.25s;box-shadow:-12px 0 40px rgba(0,0,0,.2);display:flex;flex-direction:column}
+.cart-drawer.open{transform:none}.cart-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #ead9bd}.cart-head h2{font-family:Georgia,serif;margin:0}.cart-close{background:none;border:0;font-size:1.6rem;cursor:pointer}
+.cart-items{flex:1;overflow:auto;padding:16px 20px}.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #ead9bd}.cart-item img{width:52px;height:72px;object-fit:cover;border-radius:6px}.cart-item-main{flex:1}.cart-item-main strong{display:block;line-height:1.3}.qty{color:#6b5844;font-size:.9rem}.remove{background:none;border:0;color:#a33;cursor:pointer;padding:4px 0;font-weight:700}
+.cart-foot{padding:18px 20px;border-top:1px solid #ead9bd;background:#fff}.cart-total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:800;margin-bottom:12px}
+.checkout-btn{display:block;text-align:center;background:#8a4b12;color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:800;margin-top:8px;border:0;width:100%;cursor:pointer;font-size:1rem}
+.checkout-note{color:#6b5844;line-height:1.5;font-size:.95rem}.empty{color:#6b5844;text-align:center;padding:30px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#2b2118;color:#fff;padding:12px 18px;border-radius:999px;z-index:30;transition:.25s;font-weight:700;max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+@media(max-width:640px){.cart-btn{margin-left:8px;padding:8px 10px}nav a{display:none}.add-cart{width:100%}}{nav a{margin-left:10px}.hero{padding-top:36px}.buy .btn{width:100%;text-align:center;margin-left:0}}
 </style></head><body>
-<header><div class="logo">📚 Cozy Stories</div><nav><a href="#books">Books</a><a href="#bundle">Bundle</a><a href="#how">How it works</a></nav></header>
+<header><div class="logo">📚 Cozy Stories</div><nav><a href="#books">Books</a><a href="#bundle">Bundle</a><a href="#how">How it works</a><button class="cart-btn" id="openCart" aria-label="Open cart">🛒 Cart <span class="cart-count" id="cartCount">0</span></button></nav></header>
 <section class="hero"><p>BY TANVIR AHMED</p><h1>Small towns. Warm hearts.<br>Gentle mysteries.</h1><p>Start five beloved series today — read a free sample first, then get your EPUB instantly after secure checkout.</p>
 <div class="trust"><span>⚡ Instant delivery</span><span>📖 EPUB · DRM-free</span><span>🔒 Secure Polar checkout</span><span>📱 Kindle · Kobo · Apple Books</span></div></section>
 <div class="tools"><input id="q" type="search" placeholder="Search title, series or genre…" aria-label="Search books"><select id="genre" aria-label="Filter by genre"><option value="">All genres</option><option>Cozy Mystery</option><option>Sweet Romance</option><option>Paranormal Cozy Mystery</option><option>Cozy Fantasy</option><option>Cozy Romantasy</option></select></div>
@@ -24,32 +35,80 @@ header{position:sticky;top:0;z-index:5;background:rgba(255,250,242,.96);backdrop
  <img src="covers/death-by-cupcake.jpg" alt="Death by Cupcake cover" loading="lazy">
  <div class="card-body"><span class="genre">Cozy Mystery</span><h3>Death by Cupcake</h3><p class="series">The Whisk & Dagger Mysteries · Book 1</p><p class="hook">The food critic died before she ever tasted the cupcake — and everyone in town is sure Maggie Ellison baked the one that killed her.</p>
  <details><summary>About this book</summary><p>Maggie inherits Butter & Thyme bakery, a mountain of debt, and an enormous orange cat named Biscuit. When celebrated critic Vivian Sloane collapses at the Maple Hollow Baking Festival, Maggie must clear her name, save the bakery, and outwit Detective Sam Reyes. No gore, no profanity — a fair-play puzzle, warm friendships, slow-burn spark, and a recipe at the back.</p><p>Format: EPUB · DRM-free · Works on Kindle, Kobo, Apple Books &amp; phone/tablet readers.</p></details>
- <div class="buy"><strong>$2.99</strong><a class="sample" href="samples/death-by-cupcake.html">Read sample</a><a class="btn" href="https://buy.polar.sh/polar_cl_MPOUeGEe0Ystv5VYKsH2UXYFuMpWGi3nqjTsH07blrP">Buy ebook</a></div></div></article>
+ <div class="buy"><strong>$2.99</strong><a class="sample" href="samples/death-by-cupcake.html">Read sample</a><button class="add-cart" data-add="death-by-cupcake" data-title="Death by Cupcake" data-price="2.99" data-url="https://buy.polar.sh/polar_cl_MPOUeGEe0Ystv5VYKsH2UXYFuMpWGi3nqjTsH07blrP" data-cover="covers/death-by-cupcake.jpg">Add to Cart</button><a class="btn" href="https://buy.polar.sh/polar_cl_MPOUeGEe0Ystv5VYKsH2UXYFuMpWGi3nqjTsH07blrP">Buy now</a></div></div></article>
 <article class="card" id="the-letter-he-never-sent" data-genre="Sweet Romance" data-search="the letter he never sent willow bend sweethearts · book 1 sweet romance">
  <img src="covers/letter-he-never-sent.jpg" alt="The Letter He Never Sent cover" loading="lazy">
  <div class="card-body"><span class="genre">Sweet Romance</span><h3>The Letter He Never Sent</h3><p class="series">Willow Bend Sweethearts · Book 1</p><p class="hook">Ten years later, Caleb still has the letter he never sent.</p>
  <details><summary>About this book</summary><p>Elena Marsh returns to Willow Bend to sell her grandmother's house — and the only contractor in town is Caleb Hartley, the man she left behind. As the house comes back to life, so does everything they left unfinished. A sweet, clean small-town second-chance romance with a happily-ever-after.</p><p>Format: EPUB · DRM-free · Works on Kindle, Kobo, Apple Books &amp; phone/tablet readers.</p></details>
- <div class="buy"><strong>$2.99</strong><a class="sample" href="samples/the-letter-he-never-sent.html">Read sample</a><a class="btn" href="https://buy.polar.sh/polar_cl_7Kp9OZeoejYmzVNUoCcf2BRmMbVu7Oax5gZ2M0VkqHf">Buy ebook</a></div></div></article>
+ <div class="buy"><strong>$2.99</strong><a class="sample" href="samples/the-letter-he-never-sent.html">Read sample</a><button class="add-cart" data-add="the-letter-he-never-sent" data-title="The Letter He Never Sent" data-price="2.99" data-url="https://buy.polar.sh/polar_cl_7Kp9OZeoejYmzVNUoCcf2BRmMbVu7Oax5gZ2M0VkqHf" data-cover="covers/letter-he-never-sent.jpg">Add to Cart</button><a class="btn" href="https://buy.polar.sh/polar_cl_7Kp9OZeoejYmzVNUoCcf2BRmMbVu7Oax5gZ2M0VkqHf">Buy now</a></div></div></article>
 <article class="card" id="the-grimoire-in-the-locked-room" data-genre="Paranormal Cozy Mystery" data-search="the grimoire in the locked room the midnight grimoire mysteries · book 1 paranormal cozy mystery">
  <img src="covers/grimoire-locked-room.jpg" alt="The Grimoire in the Locked Room cover" loading="lazy">
  <div class="card-body"><span class="genre">Paranormal Cozy Mystery</span><h3>The Grimoire in the Locked Room</h3><p class="series">The Midnight Grimoire Mysteries · Book 1</p><p class="hook">The shop bell rings when someone lies. On Wren's first morning, it won't stop ringing.</p>
  <details><summary>About this book</summary><p>Wren Halloway inherits a bookshop that rearranges its own shelves, a grimoire that writes itself, a ghost, and a one-eyed cat who talks in riddles. Then a rare-book dealer is found dead in a room bolted from the inside. Fog, tea, talking cats, and fair-play clues — no gore, no profanity.</p><p>Format: EPUB · DRM-free · Works on Kindle, Kobo, Apple Books &amp; phone/tablet readers.</p></details>
- <div class="buy"><strong>$3.99</strong><a class="sample" href="samples/the-grimoire-in-the-locked-room.html">Read sample</a><a class="btn" href="https://buy.polar.sh/polar_cl_M0lwxp6J7XiXko0Rmv5gNhVNqKniHHeGaB4uR3SKwGM">Buy ebook</a></div></div></article>
+ <div class="buy"><strong>$3.99</strong><a class="sample" href="samples/the-grimoire-in-the-locked-room.html">Read sample</a><button class="add-cart" data-add="the-grimoire-in-the-locked-room" data-title="The Grimoire in the Locked Room" data-price="3.99" data-url="https://buy.polar.sh/polar_cl_M0lwxp6J7XiXko0Rmv5gNhVNqKniHHeGaB4uR3SKwGM" data-cover="covers/grimoire-locked-room.jpg">Add to Cart</button><a class="btn" href="https://buy.polar.sh/polar_cl_M0lwxp6J7XiXko0Rmv5gNhVNqKniHHeGaB4uR3SKwGM">Buy now</a></div></div></article>
 <article class="card" id="the-spring-that-came-nine-days-late" data-genre="Cozy Fantasy" data-search="the spring that came nine days late the season line · book 1 cozy fantasy">
  <img src="covers/spring-nine-days-late.jpg" alt="The Spring That Came Nine Days Late cover" loading="lazy">
  <div class="card-body"><span class="genre">Cozy Fantasy</span><h3>The Spring That Came Nine Days Late</h3><p class="series">The Season Line · Book 1</p><p class="hook">In Ternwick, the seasons don't turn. They arrive — by train. And spring is nine days late.</p>
  <details><summary>About this book</summary><p>Former pilot Tam Alder takes the stationmaster's job at the last stop on the Line to be needed by no one. Instead she finds a valley holding its breath, an orchard that cannot blossom, and a ticket stub dated next year. Clean, low-stakes cozy fantasy with found family and lantern-lit platforms.</p><p>Format: EPUB · DRM-free · Works on Kindle, Kobo, Apple Books &amp; phone/tablet readers.</p></details>
- <div class="buy"><strong>$3.99</strong><a class="sample" href="samples/the-spring-that-came-nine-days-late.html">Read sample</a><a class="btn" href="https://buy.polar.sh/polar_cl_EnQZjpofCSJD6zH5DRoX6y3YCf5585W9tl0wg4Na8DV">Buy ebook</a></div></div></article>
+ <div class="buy"><strong>$3.99</strong><a class="sample" href="samples/the-spring-that-came-nine-days-late.html">Read sample</a><button class="add-cart" data-add="the-spring-that-came-nine-days-late" data-title="The Spring That Came Nine Days Late" data-price="3.99" data-url="https://buy.polar.sh/polar_cl_EnQZjpofCSJD6zH5DRoX6y3YCf5585W9tl0wg4Na8DV" data-cover="covers/spring-nine-days-late.jpg">Add to Cart</button><a class="btn" href="https://buy.polar.sh/polar_cl_EnQZjpofCSJD6zH5DRoX6y3YCf5585W9tl0wg4Na8DV">Buy now</a></div></div></article>
 <article class="card" id="the-thread-that-was-cut-before-she-was-born" data-genre="Cozy Romantasy" data-search="the thread that was cut before she was born the threadmender&#x27;s heart · book 1 cozy romantasy">
  <img src="covers/thread-cut-before-born.jpg" alt="The Thread That Was Cut Before She Was Born cover" loading="lazy">
  <div class="card-body"><span class="genre">Cozy Romantasy</span><h3>The Thread That Was Cut Before She Was Born</h3><p class="series">The Threadmender's Heart · Book 1</p><p class="hook">She mends everyone's love but her own.</p>
  <details><summary>About this book</summary><p>Threadmender Maren Solace can see and mend every golden thread in Vellmaris — except her own, cut before she was born. When Guild auditor Cassian Vale arrives, rivals become reluctant allies against a secret the Guild has buried for decades. Clean, closed-door cozy romantasy with slow burn and found family.</p><p>Format: EPUB · DRM-free · Works on Kindle, Kobo, Apple Books &amp; phone/tablet readers.</p></details>
- <div class="buy"><strong>$3.99</strong><a class="sample" href="samples/the-thread-that-was-cut-before-she-was-born.html">Read sample</a><a class="btn" href="https://buy.polar.sh/polar_cl_aQ7utrksDSvT8dA9dmb74hJb7QRe09Oa8eRgM1xMBux">Buy ebook</a></div></div></article></main>
-<section class="bundle" id="bundle"><div class="bundle-inner"><div><h2>Five Book 1 Starter Bundle</h2><p>All five series starters in one download — cozy mystery, romance, paranormal mystery, fantasy &amp; romantasy.</p><p><strong>$12.99</strong> <s>$16.95</s> bought separately</p></div><a class="btn" href="https://buy.polar.sh/polar_cl_P7cpwiHXJw876oovhk15oEUEYlp6ogsTxcSkC2LLujt">Get the bundle</a></div></section>
+ <div class="buy"><strong>$3.99</strong><a class="sample" href="samples/the-thread-that-was-cut-before-she-was-born.html">Read sample</a><button class="add-cart" data-add="the-thread-that-was-cut-before-she-was-born" data-title="The Thread That Was Cut Before She Was Born" data-price="3.99" data-url="https://buy.polar.sh/polar_cl_aQ7utrksDSvT8dA9dmb74hJb7QRe09Oa8eRgM1xMBux" data-cover="covers/thread-cut-before-born.jpg">Add to Cart</button><a class="btn" href="https://buy.polar.sh/polar_cl_aQ7utrksDSvT8dA9dmb74hJb7QRe09Oa8eRgM1xMBux">Buy now</a></div></div></article></main>
+<section class="bundle" id="bundle"><div class="bundle-inner"><div><h2>Five Book 1 Starter Bundle</h2><p>All five series starters in one download — cozy mystery, romance, paranormal mystery, fantasy &amp; romantasy.</p><p><strong>$12.99</strong> <s>$16.95</s> bought separately</p></div><div class="bundle-actions"><button class="add-cart" data-add="bundle" data-title="Five Book 1 Starter Bundle" data-price="12.99" data-url="https://buy.polar.sh/polar_cl_P7cpwiHXJw876oovhk15oEUEYlp6ogsTxcSkC2LLujt" data-cover="covers/death-by-cupcake.jpg">Add Bundle to Cart</button><a class="btn" href="https://buy.polar.sh/polar_cl_P7cpwiHXJw876oovhk15oEUEYlp6ogsTxcSkC2LLujt">Get the bundle</a></div></div></section>
 <section class="how" id="how"><h2>How it works</h2><ol><li>Read the free sample chapter.</li><li>Buy securely through Polar checkout.</li><li>Your EPUB download opens automatically after payment, and a download link is emailed to you.</li><li>Open it in Kindle, Kobo, Apple Books, or any EPUB reader.</li></ol><h2>Questions</h2><p><strong>Is this a subscription?</strong> No — one-time payment, the ebook is yours.</p><p><strong>What format?</strong> DRM-free EPUB. The bundle is a ZIP containing all five EPUBs.</p><p><strong>Need help?</strong> Reply to your Polar receipt email and we will help you get reading.</p></section>
 <footer>© Tanvir Ahmed · Cozy Stories · Secure checkout &amp; automatic delivery by Polar</footer>
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+<div class="cart-head"><h2>Your Cart</h2><button class="cart-close" id="closeCart" aria-label="Close cart">×</button></div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-foot"><div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div><div id="checkoutArea"></div>
+<p class="checkout-note">Secure checkout by Polar. Your EPUB download opens automatically after payment, with a download link by email.</p></div>
+</aside><div class="toast" id="toast" role="status"></div>
 <script>
 const q=document.getElementById('q'),g=document.getElementById('genre');
 function filter(){document.querySelectorAll('.card').forEach(c=>{c.style.display=(!q.value||c.dataset.search.includes(q.value.toLowerCase()))&&(!g.value||c.dataset.genre===g.value)?'':'none'})}
 q.addEventListener('input',filter);g.addEventListener('change',filter);
+const BOOK_IDS=['death-by-cupcake','the-letter-he-never-sent','the-grimoire-in-the-locked-room','the-spring-that-came-nine-days-late','the-thread-that-was-cut-before-she-was-born'];
+const BUNDLE_URL='https://buy.polar.sh/polar_cl_P7cpwiHXJw876oovhk15oEUEYlp6ogsTxcSkC2LLujt';
+const catalog={};
+document.querySelectorAll('[data-add]').forEach(b=>{catalog[b.dataset.add]={id:b.dataset.add,title:b.dataset.title,price:parseFloat(b.dataset.price),url:b.dataset.url,cover:b.dataset.cover}});
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem('cozyStoriesCart')||'[]').filter(id=>catalog[id])}catch(e){cart=[]}
+const drawer=document.getElementById('cartDrawer'),overlay=document.getElementById('cartOverlay'),toast=document.getElementById('toast');
+let toastTimer;
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
+function money(n){return '$'+n.toFixed(2)}
+function saveCart(){try{localStorage.setItem('cozyStoriesCart',JSON.stringify(cart))}catch(e){}}
+function openCart(){drawer.classList.add('open');overlay.classList.add('open');drawer.setAttribute('aria-hidden','false')}
+function closeCart(){drawer.classList.remove('open');overlay.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
+function renderCart(){
+ document.getElementById('cartCount').textContent=cart.length;
+ document.querySelectorAll('[data-add]').forEach(b=>{const inCart=cart.includes(b.dataset.add);b.classList.toggle('added',inCart);b.textContent=inCart?'✓ In Cart':(b.dataset.add==='bundle'?'Add Bundle to Cart':'Add to Cart')});
+ const box=document.getElementById('cartItems'),area=document.getElementById('checkoutArea');
+ if(!cart.length){box.innerHTML='<p class="empty">Your cart is empty.<br>Add a book to get started.</p>';document.getElementById('cartTotal').textContent='$0.00';area.innerHTML='<button class="checkout-btn" disabled style="opacity:.5">Checkout</button>';return}
+ box.innerHTML=cart.map(id=>{const it=catalog[id];return '<div class="cart-item"><img src="'+it.cover+'" alt=""><div class="cart-item-main"><strong>'+it.title+'</strong><span class="qty">EPUB · Qty 1</span><br><button class="remove" data-remove="'+id+'">Remove</button></div><strong>'+money(it.price)+'</strong></div>'}).join('');
+ box.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{cart=cart.filter(id=>id!==b.dataset.remove);saveCart();renderCart()}));
+ const total=cart.reduce((sum,id)=>sum+catalog[id].price,0);
+ document.getElementById('cartTotal').textContent=money(total);
+ const allFive=BOOK_IDS.every(id=>cart.includes(id))&&!cart.includes('bundle');
+ if(cart.length===1){const it=catalog[cart[0]];area.innerHTML='<a class="checkout-btn" href="'+it.url+'">Checkout — '+money(it.price)+'</a>'}
+ else if(allFive){document.getElementById('cartTotal').textContent=money(12.99);area.innerHTML='<p class="checkout-note"><strong>Bundle saving applied:</strong> all five books are '+money(12.99)+' together instead of '+money(total)+'.</p><a class="checkout-btn" href="'+BUNDLE_URL+'">Checkout Bundle — $12.99</a>'}
+ else{area.innerHTML='<p class="checkout-note">Polar checkout is one product at a time, so please pay for each book below in turn. Each ebook is delivered automatically right after its payment.</p>'+cart.map((id,i)=>{const it=catalog[id];return '<a class="checkout-btn" href="'+it.url+'" target="_blank" rel="noopener">'+(i+1)+'. Pay for '+it.title+' — '+money(it.price)+'</a>'}).join('')}
+}
+document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{
+ const id=b.dataset.add;
+ if(cart.includes(id)){openCart();return}
+ if(id!=='bundle'&&cart.includes('bundle')){showToast('This book is already included in your bundle.');openCart();return}
+ if(id==='bundle'){cart=['bundle'];showToast('Bundle added — it includes all five books.')}
+ else{cart.push(id);showToast('Added to cart: '+catalog[id].title)}
+ saveCart();renderCart();openCart();
+}));
+document.getElementById('openCart').addEventListener('click',openCart);
+document.getElementById('closeCart').addEventListener('click',closeCart);
+overlay.addEventListener('click',closeCart);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+renderCart();
+
 </script></body></html>
