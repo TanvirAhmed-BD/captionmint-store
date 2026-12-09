@@ -12,7 +12,16 @@ header{position:sticky;top:0;z-index:5;background:rgba(11,15,25,.92);padding:14p
 main{padding:24px 5vw 60px}.chips{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .chip{border:1px solid #334155;background:#111827;color:#e5e7eb;padding:9px 15px;border-radius:999px;cursor:pointer}.chip.active{background:#f5c518;color:#111;border-color:#f5c518;font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
-.card{background:#111827;border:1px solid #263247;border-radius:18px;overflow:hidden}.poster{height:150px;display:flex;align-items:end;padding:16px;font-size:30px;font-weight:900;line-height:1.05;background:linear-gradient(135deg,var(--a),var(--b))}
+.card{background:#111827;border:1px solid #263247;border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s}.card:hover{transform:translateY(-4px);border-color:#f5c518}
+.poster{position:relative;height:180px;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b))}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:transform .45s ease}
+.card:hover .poster img{transform:scale(1.09)}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.82));pointer-events:none}
+.poster-title{position:absolute;z-index:2;left:16px;right:64px;bottom:14px;font-size:27px;font-weight:900;line-height:1.05;text-shadow:0 2px 10px #000}
+.play-badge{position:absolute;z-index:2;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#f5c518;color:#111;display:grid;place-items:center;font-size:19px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.55);transition:transform .25s}
+.card:hover .play-badge{transform:scale(1.14)}
+.poster.noimg{background:radial-gradient(circle at 78% 18%,rgba(245,197,24,.55),transparent 34%),repeating-radial-gradient(circle at 82% 22%,transparent 0 18px,rgba(255,255,255,.13) 19px 20px),linear-gradient(135deg,var(--a),var(--b))}
+.motif{position:absolute;right:8px;top:-28px;font-family:Georgia,serif;font-size:150px;font-weight:900;color:rgba(255,255,255,.18);line-height:1}
 .body{padding:16px}.meta{color:#f5c518;font-weight:700;font-size:13px}.desc{color:#cbd5e1;line-height:1.5;min-height:72px}
 .btn{display:inline-block;border:0;cursor:pointer;font:inherit;background:#f5c518;color:#111;font-weight:900;text-decoration:none;padding:11px 16px;border-radius:999px}.note{font-size:12px;color:#94a3b8;margin-top:9px}
 .ad{margin:28px 0;border:1px dashed #475569;border-radius:16px;padding:28px;text-align:center;color:#94a3b8;background:#0f172a}
@@ -72,7 +81,7 @@ cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c=
 function watchUrl(t,y){return 'https://archive.org/search?query='+encodeURIComponent('title:('+t+') AND year:('+y+')')}
 function render(){const q=search.value.toLowerCase();const list=movies.filter(m=>(active==='All'||m[2]===active||m[3]===active)&&(m[0]+' '+m[1]+' '+m[2]+' '+m[3]).toLowerCase().includes(q));
 count.textContent=list.length+' public-domain classics';
-grid.innerHTML=list.map(m=>`<article class="card"><div class="poster" style="--a:${m[5]};--b:${m[6]}">${m[0]}</div><div class="body"><div class="meta">${m[1]} · ${m[2]} · ${m[3]}</div><p class="desc">${m[4]}</p>${m[7]?`<button class="btn" data-play="${m[7]}" data-title="${m[0]} (${m[1]})">▶ Watch here</button><div class="note">Plays on this site via Internet Archive player.</div>`:`<a class="btn" target="_blank" rel="noopener" href="${watchUrl(m[0],m[1])}">▶ Find on Internet Archive</a><div class="note">No confirmed Archive item yet — labelled search link.</div>`}</div></article>`).join('')||'<p>No movies found.</p>';
+grid.innerHTML=list.map(m=>`<article class="card"><div class="poster${m[7]?'':' noimg'}" style="--a:${m[5]};--b:${m[6]}">${m[7]?`<img src="https://archive.org/services/img/${encodeURIComponent(m[7])}" alt="${m[0]} (${m[1]}) movie still" loading="lazy" onerror="this.remove()">`:`<span class="motif" aria-hidden="true">${m[0][0]}</span>`}<span class="poster-title">${m[0]}</span><span class="play-badge" aria-hidden="true">▶</span></div><div class="body"><div class="meta">${m[1]} · ${m[2]} · ${m[3]}</div><p class="desc">${m[4]}</p>${m[7]?`<button class="btn" data-play="${m[7]}" data-title="${m[0]} (${m[1]})">▶ Watch here</button><div class="note">Plays on this site via Internet Archive player.</div>`:`<a class="btn" target="_blank" rel="noopener" href="${watchUrl(m[0],m[1])}">▶ Find on Internet Archive</a><div class="note">No confirmed Archive item yet — labelled search link.</div>`}</div></article>`).join('')||'<p>No movies found.</p>';
 document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>openPlayer(b.dataset.play,b.dataset.title))}
 const modal=document.getElementById('modal'),frame=document.getElementById('playerFrame');
 function openPlayer(id,title){document.getElementById('playerTitle').textContent=title;frame.src='https://archive.org/embed/'+encodeURIComponent(id);document.getElementById('archiveLink').href='https://archive.org/details/'+encodeURIComponent(id);modal.classList.add('open');document.body.style.overflow='hidden'}
