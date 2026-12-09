@@ -1,0 +1,22 @@
+name: Unzip Marigold update
+on:
+  push:
+    paths:
+      - books-site-marigold.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip over repo root and clean up
+        run: |
+          unzip -o books-site-marigold.zip
+          rm -f books-site-marigold.zip .github/workflows/unzip-marigold.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish Marigold Barn Weddings bookstore update (64 books, 10 series)"
+          git push
