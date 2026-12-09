@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClassicReel — Free Public-Domain Classic Movies</title>
+<meta name="description" content="Watch public-domain Hollywood and Bollywood classics free via Internet Archive. No pirated movies.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#0b0f19;color:#f4f6fb}
+header{position:sticky;top:0;z-index:5;background:rgba(11,15,25,.92);padding:14px 5vw;display:flex;gap:18px;align-items:center;justify-content:space-between;border-bottom:1px solid #223}
+.logo{font-size:26px;font-weight:900}.logo span{color:#f5c518}nav a{color:#dbe4f5;text-decoration:none;margin-left:16px}
+.hero{padding:56px 5vw 30px;background:radial-gradient(circle at 80% 20%,#5b2a86,transparent 35%),linear-gradient(120deg,#101827,#1b1035)}
+.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:0 0 14px}.hero p{max-width:720px;color:#cbd5e1;font-size:18px}
+.search{width:min(680px,100%);padding:15px 18px;border-radius:999px;border:1px solid #334155;background:#0f172a;color:white;font-size:16px}
+main{padding:24px 5vw 60px}.chips{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.chip{border:1px solid #334155;background:#111827;color:#e5e7eb;padding:9px 15px;border-radius:999px;cursor:pointer}.chip.active{background:#f5c518;color:#111;border-color:#f5c518;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:#111827;border:1px solid #263247;border-radius:18px;overflow:hidden}.poster{height:150px;display:flex;align-items:end;padding:16px;font-size:30px;font-weight:900;line-height:1.05;background:linear-gradient(135deg,var(--a),var(--b))}
+.body{padding:16px}.meta{color:#f5c518;font-weight:700;font-size:13px}.desc{color:#cbd5e1;line-height:1.5;min-height:72px}
+.btn{display:inline-block;background:#f5c518;color:#111;font-weight:900;text-decoration:none;padding:11px 16px;border-radius:999px}.note{font-size:12px;color:#94a3b8;margin-top:9px}
+.ad{margin:28px 0;border:1px dashed #475569;border-radius:16px;padding:28px;text-align:center;color:#94a3b8;background:#0f172a}
+section{margin-top:42px}details{background:#111827;border:1px solid #263247;border-radius:14px;padding:16px;margin:10px 0}summary{cursor:pointer;font-weight:800}
+footer{padding:30px 5vw;color:#94a3b8;border-top:1px solid #223}@media(max-width:640px){nav{display:none}.desc{min-height:auto}}
+</style></head><body>
+<header><div class="logo">Classic<span>Reel</span></div><nav><a href="#movies">Movies</a><a href="#categories">Categories</a><a href="#faq">FAQ</a><a href="#legal">Legal</a></nav></header>
+<div class="hero"><h1>Classic movies.<br>Free &amp; legal.</h1><p>Public-domain Hollywood and Bollywood/Indian classics, linked to Internet Archive copies. No pirated uploads, no copyrighted new releases.</p>
+<input id="search" class="search" type="search" placeholder="Search movies, years, genres..." aria-label="Search movies"></div>
+<main>
+<div class="ad">Adsterra placeholder — Native Banner slot<br><small>Add approved ad code here after site approval. No fake ad code included.</small></div>
+<h2 id="categories">Browse categories</h2><div class="chips" id="chips"></div>
+<h2 id="movies">Movies</h2><p id="count"></p><div class="grid" id="grid"></div>
+<div class="ad">Adsterra placeholder — Social Bar / in-feed slot<br><small>Use gentle formats only; no popunders.</small></div>
+<section id="faq"><h2>FAQ</h2>
+<details><summary>Are these movies really free?</summary><p>Yes. Titles listed are believed to be in the public domain in their home jurisdiction. Watch links go to Internet Archive search pages — check the rights note on the Archive item before reuse.</p></details>
+<details><summary>Why are new Hollywood/Bollywood movies not here?</summary><p>They are copyrighted. Uploading or linking pirated copies is illegal and can get the site and ad account banned.</p></details>
+<details><summary>Do you host the video files?</summary><p>No. ClassicReel is a catalogue; playback happens on Internet Archive.</p></details></section>
+<section id="legal"><h2>Legal note</h2><p>Public-domain status can vary by country, and restorations or new scores may carry separate rights. Rights holders may contact the site owner for prompt review/removal. This pilot is not legal advice.</p></section>
+</main><footer>ClassicReel pilot — public-domain classics only.</footer>
+<script>
+const movies=[
+["Night of the Living Dead",1968,"Hollywood Classics","Horror","Strangers shelter in a farmhouse as the dead rise. Romero's genre-defining horror classic.","#312e81","#7f1d1d"],
+["Charade",1963,"Hollywood Classics","Drama","Audrey Hepburn and Cary Grant in a stylish Paris mystery-romance.","#831843","#1e3a8a"],
+["The General",1926,"Hollywood Classics","Comedy","Buster Keaton's silent train-chase masterpiece with real stunts.","#713f12","#14532d"],
+["Nosferatu",1922,"Hollywood Classics","Horror","The original vampire film — eerie German expressionist silent horror.","#111827","#581c87"],
+["Metropolis",1927,"Hollywood Classics","Drama","Fritz Lang's visionary silent sci-fi city of the future.","#164e63","#713f12"],
+["Sherlock Jr.",1924,"Hollywood Classics","Comedy","Buster Keaton dreams himself into a detective movie.","#14532d","#713f12"],
+["The Kid",1921,"Hollywood Classics","Drama","Chaplin's Tramp raises an orphan in this silent classic.","#7f1d1d","#713f12"],
+["Safety Last!",1923,"Hollywood Classics","Comedy","Harold Lloyd's famous clock-tower climb.","#1e3a8a","#831843"],
+["The Phantom of the Opera",1925,"Hollywood Classics","Horror","Lon Chaney's masked Phantom haunts the Paris Opera.","#581c87","#111827"],
+["A Star Is Born",1937,"Hollywood Classics","Drama","A rising actress and a fading star in old Hollywood.","#831843","#713f12"],
+["Devdas",1936,"Bollywood Classics","Drama","K. L. Saigal in Barua's landmark Hindi adaptation.","#7f1d1d","#713f12"],
+["Achhut Kanya",1936,"Bollywood Classics","Drama","Bombay Talkies social drama with Ashok Kumar and Devika Rani.","#14532d","#713f12"],
+["Kismet",1943,"Bollywood Classics","Drama","Ashok Kumar in the hugely popular 1940s hit.","#713f12","#7f1d1d"],
+["Mahal",1949,"Bollywood Classics","Horror","Haunted haveli mystery with Madhubala.","#111827","#831843"],
+["Awaara",1951,"Bollywood Classics","Drama","Raj Kapoor's tramp, torn between love and crime.","#1e3a8a","#713f12"],
+["Mother India",1957,"Bollywood Classics","Drama","Nargis in Mehboob Khan's epic of a mother's sacrifice.","#14532d","#7f1d1d"],
+["Mughal-e-Azam",1960,"Bollywood Classics","Drama","Akbar, Anarkali and Salim in the grand historical romance.","#713f12","#581c87"],
+["Pyaasa",1957,"Bollywood Classics","Drama","Guru Dutt's poet searches for love and meaning in Bombay.","#164e63","#831843"]
+];
+const cats=["All","Hollywood Classics","Bollywood Classics","Comedy","Drama","Horror"];
+let active="All";
+const grid=document.getElementById('grid'),chips=document.getElementById('chips'),search=document.getElementById('search'),count=document.getElementById('count');
+cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='All'?' active':'');b.textContent=c;b.onclick=()=>{active=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.textContent===c));render()};chips.appendChild(b)});
+function watchUrl(t,y){return 'https://archive.org/search?query='+encodeURIComponent('title:('+t+') AND year:('+y+')')}
+function render(){const q=search.value.toLowerCase();const list=movies.filter(m=>(active==='All'||m[2]===active||m[3]===active)&&(m[0]+' '+m[1]+' '+m[2]+' '+m[3]).toLowerCase().includes(q));
+count.textContent=list.length+' public-domain classics';
+grid.innerHTML=list.map(m=>`<article class="card"><div class="poster" style="--a:${m[5]};--b:${m[6]}">${m[0]}</div><div class="body"><div class="meta">${m[1]} · ${m[2]} · ${m[3]}</div><p class="desc">${m[4]}</p><a class="btn" target="_blank" rel="noopener" href="${watchUrl(m[0],m[1])}">▶ Watch on Internet Archive</a><div class="note">Archive search link — open the public-domain item and check its rights note.</div></div></article>`).join('')||'<p>No movies found.</p>'}
+search.addEventListener('input',render);render();
+</script></body></html>
