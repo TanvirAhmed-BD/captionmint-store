@@ -1,0 +1,39 @@
+name: Temp publish bookstore
+on:
+  push:
+    paths:
+      - 'books-site-all-live.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish bookstore under books
+        run: |
+          set -e
+          rm -rf /tmp/bookstore
+          mkdir -p /tmp/bookstore
+          unzip -q books-site-all-live.zip -d /tmp/bookstore
+          SRC=/tmp/bookstore
+          if [ -f "$SRC/books/index.html" ]; then SRC="$SRC/books"; fi
+          if [ ! -f "$SRC/index.html" ]; then
+            for d in "$SRC"/*/; do
+              if [ -f "${d}index.html" ]; then SRC="${d%/}"; break; fi
+              if [ -f "${d}books/index.html" ]; then SRC="${d}books"; break; fi
+            done
+          fi
+          test -f "$SRC/index.html"
+          test -f "$SRC/all-books.html"
+          rm -rf books
+          mkdir -p books
+          cp -a "$SRC"/. books/
+          rm -f books-site-all-live.zip
+          rm -f .github/workflows/temp-publish-books.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish bookstore under books/"
+          git push
