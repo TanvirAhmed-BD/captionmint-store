@@ -1,0 +1,34 @@
+name: Unzip online reader (temporary)
+
+on:
+  push:
+    paths:
+      - ".github/workflows/unzip-online-reader.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip over repo root preserving books/
+        run: |
+          ls -la
+          unzip -o books-site-online-reader.zip -d .
+          rm -f books-site-online-reader.zip
+          ls -la books/read/
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Publish bookstore online reader (unzip over root)"
+            git push
+          fi
