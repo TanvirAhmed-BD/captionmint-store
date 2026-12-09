@@ -1,0 +1,64 @@
+name: Temp publish bookstore
+on:
+  push:
+    paths:
+      - "books-site-all-live.zip"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish zip under books
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f books-site-all-live.zip
+          rm -rf /tmp/bookstore-src
+          mkdir -p /tmp/bookstore-src
+          unzip -q books-site-all-live.zip -d /tmp/bookstore-src
+          src=""
+          if [ -f /tmp/bookstore-src/books/index.html ]; then
+            src=/tmp/bookstore-src/books
+          elif [ -f /tmp/bookstore-src/index.html ]; then
+            src=/tmp/bookstore-src
+          else
+            count=$(find /tmp/bookstore-src -mindepth 1 -maxdepth 1 -type d | wc -l)
+            files=$(find /tmp/bookstore-src -mindepth 1 -maxdepth 1 -type f | wc -l)
+            if [ "$count" -eq 1 ] && [ "$files" -eq 0 ]; then
+              top=$(find /tmp/bookstore-src -mindepth 1 -maxdepth 1 -type d)
+              if [ -f "$top/books/index.html" ]; then
+                src="$top/books"
+              elif [ -f "$top/index.html" ]; then
+                src="$top"
+              fi
+            fi
+          fi
+          if [ -z "$src" ]; then
+            echo "No index.html found in zip"
+            find /tmp/bookstore-src -maxdepth 3 -print
+            exit 1
+          fi
+          echo "Source: $src"
+          find "$src" -maxdepth 2 -print | head -100
+          rm -rf books
+          mkdir -p books
+          cp -a "$src"/. books/
+          rm -rf books/__MACOSX
+          find books -name .DS_Store -delete
+          test -f books/index.html
+          rm -f books-site-all-live.zip
+          rm -f .github/workflows/temp-publish-books.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "Publish bookstore under books/"
+          git push
