@@ -257,32 +257,227 @@
   </url>
   <url>
     <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/death-by-cupcake.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/all-books.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/all-series.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/series/bramblewick-fix-it-club.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/series/everpine-christmas.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/series/marigold-barn-weddings.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/series/merrivale-bay-second-chances.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/series/the-midnight-grimoire-mysteries.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/series/the-season-line.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/series/the-threadmenders-heart.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/series/the-whisk-and-dagger-mysteries.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/series/the-wrenwood-garden-club-mysteries.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/series/willow-bend-sweethearts.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/series/wisteria-guesthouse-mysteries.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/read/a-trowel-full-of-trouble.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/read/death-by-cupcake.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/read/the-inn-on-mistletoe-lane.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/a-dahlia-in-distress.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-letter-he-never-sent.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/a-reindeer-named-cupid.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/a-second-spring-for-the-ferryman.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/a-sunflower-in-the-shadows.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/a-tree-farmers-christmas-wish.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/a-trowel-full-of-trouble.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/a-vow-in-the-vineyard.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/death-by-cupcake.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/letters-to-santa-sealed-with-love.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/murder-in-the-linen-room.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/sugar-snow-and-second-chances.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-bicycle-with-no-owner.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-cake-table-truce.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-carol-singer-next-door.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-christmas-eve-proposal.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-grimoire-in-the-locked-room.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-inn-on-mistletoe-lane.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-key-that-fit-no-lock.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-lamp-that-wouldnt-go-out.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-letter-he-never-sent.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-mayors-mistletoe-mix-up.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-planner-who-said-no.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-radio-that-played-yesterday.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-sea-glass-studio.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-spring-that-came-nine-days-late.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-suitcase-in-room-six.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-thread-that-was-cut-before-she-was-born.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tanvirahmed-bd.github.io/captionmint-store/books/samples/the-widow-who-painted-the-sea.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>
